@@ -1,12 +1,12 @@
 # Renkai Bootloader Suite - Infinix GT 20 Pro (X6871)
 
-[![Device Target](https://img.shields.io/badge/Device-Infinix%20GT%2020%20Pro%20(X6871)-1081E0?style=flat-square)](https://github.com/sheikhmehraann/Fenrir-X6871)
-[![Platform](https://img.shields.io/badge/SoC-Dimensity%208200%20Ultimate%20(MT6896)-FF6600?style=flat-square)](https://github.com/sheikhmehraann/Fenrir-X6871)
-[![Firmware Base](https://img.shields.io/badge/OS%20Base-XOS%2014%20%2F%20XOS%2015-00C853?style=flat-square)](https://github.com/sheikhmehraann/Fenrir-X6871)
-[![Renkai Engine](https://img.shields.io/badge/Engine-Renkai%20v1.0-8A2BE2?style=flat-square)](https://github.com/sheikhmehraann/Renkai)
+[![Device Target](https://img.shields.io/badge/Device-Infinix%20GT%2020%20Pro%20(X6871)-1081E0?style=flat-square)](https://github.com/sheikhmehraann/Renkai-X6871)
+[![Platform](https://img.shields.io/badge/SoC-Dimensity%208200%20Ultimate%20(MT6896)-FF6600?style=flat-square)](https://github.com/sheikhmehraann/Renkai-X6871)
+[![Firmware Base](https://img.shields.io/badge/OS%20Base-XOS%2014%20%2F%20XOS%2015-00C853?style=flat-square)](https://github.com/sheikhmehraann/Renkai-X6871)
+![Renkai Engine](https://img.shields.io/badge/Engine-Renkai%20v1.0-8A2BE2?style=flat-square)
 [![License](https://img.shields.io/badge/License-MIT-6C5CE7?style=flat-square)](LICENSE)
 
-A bootloader patch set for the Infinix GT 20 Pro (X6871) on the MediaTek Dimensity 8200 Ultimate (MT6896) platform, powered by the [Renkai](https://github.com/sheikhmehraann/Renkai) unified bootloader framework.
+A bootloader patch set for the Infinix GT 20 Pro (X6871) on the MediaTek Dimensity 8200 Ultimate (MT6896) platform, built with the Renkai bootloader framework.
 
 Renkai patches Little Kernel (LK) binaries to bypass secure boot checks, spoof verified boot state to green, emulate a locked bootloader to userspace, and unrestrict fastboot operations. This lets you run custom kernels, custom recoveries, and GSI/ported ROMs while passing Play Integrity checks.
 
@@ -62,7 +62,7 @@ Renkai modifies routines in the `lk`, `bl2_ext`, and `aee` sub-partitions inside
 
 ## Renkai Unified Architecture
 
-This repository contains the official target device configuration and tested dumps for Infinix GT 20 Pro (X6871), powered by the [Renkai](https://github.com/sheikhmehraann/Renkai) core engine.
+This repository contains the official target device configuration and tested dumps for Infinix GT 20 Pro (X6871), built with the Renkai core engine.
 
 - **Multi-Partition GFH Container Pipeline**: Rebuilds GFH headers, section tables, and partition alignments using `liblk` v3.2.0.
 - **Dual-Mode Certificate Engine**: Automatically signs patched images using either public key hash blocks (`OVERRIDE` mode, used on X6871) or BitString wrapper envelopes (`WRAP` mode).
@@ -143,7 +143,7 @@ Use MTK client tools (or authorized service tools) to flash stock `lk` and `prel
 
 ### Option A: Renkai Unified Engine (Recommended)
 
-Requires the [Renkai](https://github.com/sheikhmehraann/Renkai) repository cloned adjacent to this project.
+Requires the private Renkai repository cloned adjacent to this project.
 
 ```bash
 # Build and verify all supported versions (A14 and A15)
@@ -160,8 +160,8 @@ py -3 Tools/build_renkai.py --version a14
 
 ```bash
 # Clone the repository
-git clone https://github.com/sheikhmehraann/Fenrir-X6871.git
-cd Fenrir-X6871
+git clone https://github.com/sheikhmehraann/Renkai-X6871.git
+cd Renkai-X6871
 
 # Build Android 15 patched LK
 py -3 Tools/build_a15.py
@@ -177,9 +177,9 @@ py -3 Tools/verify.py
 
 ## Related Projects and Credits
 
-- Unified Framework & Multi-Device Tooling: [Renkai](https://github.com/sheikhmehraann/Renkai)
+- Android 16 Bootloader Suite: [Fenrir-X6871](https://github.com/sheikhmehraann/Fenrir-X6871)
 - Upstream Research & Architecture: [R0rt1z2](https://github.com/R0rt1z2)
-- Infinix GT 20 Pro Port, Testing, & Maintenance: [ramabondanp](https://github.com/ramabondanp) and [sheikhmehraann](https://github.com/sheikhmehraann)
+- Infinix GT 20 Pro Port, Testing, & Maintenance: [ramabondanp](https://github.com/ramabondanp) and [Sheikh Mehraan (sheikhmehraann)](https://github.com/sheikhmehraann)
 
 ---
 
