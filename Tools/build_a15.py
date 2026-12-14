@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build script for Infinix GT 20 Pro (X6871) Android 15 patched LK using Renkai."""
+"""Build script for Infinix GT 20 Pro (X6871) Android 15 patched LK using Fenrir."""
 
 import sys, os
 
@@ -7,12 +7,12 @@ TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_DIR = os.path.dirname(TOOLS_DIR)
 BASE_DIR = os.path.dirname(REPO_DIR)
 
-# Prefer Renkai unified engine if present, with fallback to legacy engine
-renkai_path = os.path.join(BASE_DIR, "Renkai")
-if os.path.exists(renkai_path):
-    sys.path.insert(0, renkai_path)
+# Prefer Fenrir unified engine if present, with fallback to legacy engine
+fenrir_path = os.path.join(BASE_DIR, "Fenrir")
+if os.path.exists(fenrir_path):
+    sys.path.insert(0, fenrir_path)
     import devices
-    from renkai.engine import RenkaiEngine as Engine
+    from fenrir.engine import FenrirEngine as Engine
     profile = devices.get_device_profile("x6871_a15")
 else:
     sys.path.insert(0, os.path.join(BASE_DIR, "Fenrir-2.0"))
@@ -23,7 +23,7 @@ else:
 STOCK_A15 = os.path.join(REPO_DIR, "A15", "lk-stock-backup.img")
 OUTPUT_A15 = os.path.join(REPO_DIR, "A15", "lk-patched.img")
 
-print("Building Renkai A15 LK for Infinix GT 20 Pro (X6871)...")
+print("Building Fenrir A15 LK for Infinix GT 20 Pro (X6871)...")
 
 engine = Engine(STOCK_A15)
 hits = engine.apply_profile(profile)

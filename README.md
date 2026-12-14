@@ -1,14 +1,14 @@
-# Renkai Bootloader Suite - Infinix GT 20 Pro (X6871)
+# Fenrir Bootloader Suite - Infinix GT 20 Pro (X6871)
 
-[![Device Target](https://img.shields.io/badge/Device-Infinix%20GT%2020%20Pro%20(X6871)-1081E0?style=flat-square)](https://github.com/sheikhmehraann/Renkai-X6871)
-[![Platform](https://img.shields.io/badge/SoC-Dimensity%208200%20Ultimate%20(MT6896)-FF6600?style=flat-square)](https://github.com/sheikhmehraann/Renkai-X6871)
-[![Firmware Base](https://img.shields.io/badge/OS%20Base-XOS%2014%20%2F%20XOS%2015-00C853?style=flat-square)](https://github.com/sheikhmehraann/Renkai-X6871)
-![Renkai Engine](https://img.shields.io/badge/Engine-Renkai%20v1.0-8A2BE2?style=flat-square)
+[![Device Target](https://img.shields.io/badge/Device-Infinix%20GT%2020%20Pro%20(X6871)-1081E0?style=flat-square)](https://github.com/sheikhmehraann/Fenrir-X6871)
+[![Platform](https://img.shields.io/badge/SoC-Dimensity%208200%20Ultimate%20(MT6896)-FF6600?style=flat-square)](https://github.com/sheikhmehraann/Fenrir-X6871)
+[![Firmware Base](https://img.shields.io/badge/OS%20Base-XOS%2014%20%2F%20XOS%2015-00C853?style=flat-square)](https://github.com/sheikhmehraann/Fenrir-X6871)
+![Fenrir Engine](https://img.shields.io/badge/Engine-Fenrir%20v1.0-8A2BE2?style=flat-square)
 [![License](https://img.shields.io/badge/License-MIT-6C5CE7?style=flat-square)](LICENSE)
 
-A bootloader patch set for the Infinix GT 20 Pro (X6871) on the MediaTek Dimensity 8200 Ultimate (MT6896) platform, built with the Renkai bootloader framework.
+A bootloader patch set for the Infinix GT 20 Pro (X6871) on the MediaTek Dimensity 8200 Ultimate (MT6896) platform, built with the Fenrir bootloader framework.
 
-Renkai patches Little Kernel (LK) binaries to bypass secure boot checks, spoof verified boot state to green, emulate a locked bootloader to userspace, and unrestrict fastboot operations. This lets you run custom kernels, custom recoveries, and GSI/ported ROMs while passing Play Integrity checks.
+Fenrir patches Little Kernel (LK) binaries to bypass secure boot checks, spoof verified boot state to green, emulate a locked bootloader to userspace, and unrestrict fastboot operations. This lets you run custom kernels, custom recoveries, and GSI/ported ROMs while passing Play Integrity checks.
 
 ---
 
@@ -26,7 +26,7 @@ Do not flash across mismatched firmware versions or across different device mode
 
 ## Technical Overview
 
-Renkai modifies routines in the `lk`, `bl2_ext`, and `aee` sub-partitions inside the MediaTek bootloader container before OS execution begins.
+Fenrir modifies routines in the `lk`, `bl2_ext`, and `aee` sub-partitions inside the MediaTek bootloader container before OS execution begins.
 
 ### 1. Verified Boot State Spoofing
 - Injects a patch into the boot state setter (`STR WZR`) so `verified_boot_state` is always written as `0` (GREEN).
@@ -60,9 +60,9 @@ Renkai modifies routines in the `lk`, `bl2_ext`, and `aee` sub-partitions inside
 
 ---
 
-## Renkai Unified Architecture
+## Fenrir Unified Architecture
 
-This repository contains the official target device configuration and tested dumps for Infinix GT 20 Pro (X6871), built with the Renkai core engine.
+This repository contains the official target device configuration and tested dumps for Infinix GT 20 Pro (X6871), built with the Fenrir core engine.
 
 - **Multi-Partition GFH Container Pipeline**: Rebuilds GFH headers, section tables, and partition alignments using `liblk` v3.2.0.
 - **Dual-Mode Certificate Engine**: Automatically signs patched images using either public key hash blocks (`OVERRIDE` mode, used on X6871) or BitString wrapper envelopes (`WRAP` mode).
@@ -100,8 +100,8 @@ A full Format Data in custom recovery is required on initial installation. Lock 
 
 1. Reboot into OrangeFox Recovery or TWRP.
 2. Transfer and flash the target flashable zip from Releases:
-   - For Android 15: `Android-15-Renkai-Patch-recovery-ab.zip`
-   - For Android 14: `Android-14-Renkai-Patch-recovery-ab.zip`
+   - For Android 15: `Android-15-Fenrir-Patch-recovery-ab.zip`
+   - For Android 14: `Android-14-Fenrir-Patch-recovery-ab.zip`
 3. Go to Wipe -> Format Data, type `yes`, and confirm.
 4. Reboot to system.
 
@@ -109,20 +109,20 @@ A full Format Data in custom recovery is required on initial installation. Lock 
 
 ## Frequently Asked Questions
 
-**Can I run custom kernels with Renkai?**  
+**Can I run custom kernels with Fenrir?**
 Yes. Custom kernels boot normally without triggering yellow or red bootloader state warnings.
 
 **Can I use any custom recovery?**  
 Use an OrangeFox or TWRP build confirmed working on X6871. Avoid recoveries that force-disable VBMeta during installation.
 
 **Can I flash custom or ported ROMs?**  
-Yes. Whenever you flash a new ROM that overwrites the bootloader or boot partition, reflash the Renkai LK package before the first system boot.
+Yes. Whenever you flash a new ROM that overwrites the bootloader or boot partition, reflash the Fenrir LK package before the first system boot.
 
 **What happens if a ROM disables VBMeta?**  
-If VBMeta verification flags are stripped via fastboot disable flags, hardware key attestation breaks. Keep stock VBMeta enabled; Renkai handles verification overrides in LK directly.
+If VBMeta verification flags are stripped via fastboot disable flags, hardware key attestation breaks. Keep stock VBMeta enabled; Fenrir handles verification overrides in LK directly.
 
 **Why does my phone bootloop if I skip Format Data?**  
-Android disk encryption relies on hardware-backed keys provided by Keymaster. Because Renkai changes the reported bootloader lock state from unlocked to locked, the keystore cannot derive the old encryption keys. Formatting userdata allows the device to initialize a fresh, clean keystore under the new locked context.
+Android disk encryption relies on hardware-backed keys provided by Keymaster. Because Fenrir changes the reported bootloader lock state from unlocked to locked, the keystore cannot derive the old encryption keys. Formatting userdata allows the device to initialize a fresh, clean keystore under the new locked context.
 
 **Can I dirty flash incremental OS updates?**  
 Only if the update does not replace the bootloader or change keymaster parameters. If updating firmware across major builds, a clean flash is strongly advised.
@@ -141,27 +141,27 @@ Use MTK client tools (or authorized service tools) to flash stock `lk` and `prel
 
 ## Building from Source
 
-### Option A: Renkai Unified Engine (Recommended)
+### Option A: Fenrir Unified Engine (Recommended)
 
-Requires the private Renkai repository cloned adjacent to this project.
+Requires the private Fenrir repository cloned adjacent to this project.
 
 ```bash
 # Build and verify all supported versions (A14 and A15)
-py -3 Tools/build_renkai.py --version all
+py -3 Tools/build_fenrir.py --version all
 
 # Build only Android 15
-py -3 Tools/build_renkai.py --version a15
+py -3 Tools/build_fenrir.py --version a15
 
 # Build only Android 14
-py -3 Tools/build_renkai.py --version a14
+py -3 Tools/build_fenrir.py --version a14
 ```
 
 ### Option B: Standalone Pipeline
 
 ```bash
 # Clone the repository
-git clone https://github.com/sheikhmehraann/Renkai-X6871.git
-cd Renkai-X6871
+git clone https://github.com/sheikhmehraann/Fenrir-X6871.git
+cd Fenrir-X6871
 
 # Build Android 15 patched LK
 py -3 Tools/build_a15.py

@@ -7,10 +7,10 @@ TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_DIR = os.path.dirname(TOOLS_DIR)
 BASE_DIR = os.path.dirname(REPO_DIR)
 
-renkai_path = os.path.join(BASE_DIR, "Renkai")
-if os.path.exists(renkai_path):
-    sys.path.insert(0, renkai_path)
-    from renkai.core.liblk.image import LkImage
+fenrir_path = os.path.join(BASE_DIR, "Fenrir")
+if os.path.exists(fenrir_path):
+    sys.path.insert(0, fenrir_path)
+    from fenrir.core.liblk.image import LkImage
 else:
     sys.path.insert(0, os.path.join(BASE_DIR, "Fenrir-2.0"))
     sys.path.insert(0, os.path.join(BASE_DIR, "Fenrir-2.0", "core"))
